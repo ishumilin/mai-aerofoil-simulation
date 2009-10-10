@@ -33,8 +33,39 @@ function [x, y] = generate_naca_profile(m, p, t, c, n)
     end
 end
 
-    % TODO: Implement panel method or theory
+% Basic vortex panel method for lift coefficient
+function Cl = calculate_lift(x, y, alpha, V_inf)
+    alpha_rad = deg2rad(alpha);
+    n = length(x)/2;  % Assuming upper and lower are equal
+    x_upper = x(1:n); y_upper = y(1:n);
+    x_lower = x(n+1:end); y_lower = y(n+1:end);
     
-    Cl = 0;  % Placeholder
-    Cp = []; % Placeholder
+    % Panel centers and lengths (simple approximation)
+    xc = (x(1:end-1) + x(2:end))/2;
+    yc = (y(1:end-1) + y(2:end))/2;
+    dx = diff(x); dy = diff(y);
+    panel_length = sqrt(dx.^2 + dy.^2);
+    
+    % Vortex strengths (placeholder - solve system)
+    gamma = ones(length(xc), 1) * V_inf * sin(alpha_rad);  % Dummy for now
+    
+    % Calculate velocity and Cl
+    Cl = 2 * sum(gamma .* panel_length) / V_inf;  % Simplified
+end
+
+% Main function body
+% Parse NACA profile (assuming NACAxxxx)
+if startsWith(profile, 'NACA')
+    code = str2num(profile(5:end));
+    m = floor(code/1000)/100;
+    p = mod(floor(code/100),10)/10;
+    t = mod(code,100)/100;
+    c = 1; n = 100;  % Defaults
+    [x, y] = generate_naca_profile(m, p, t, c, n);
+    Cl = calculate_lift(x, y, alpha, V_inf);
+else
+    error('Unsupported profile');
+end
+
+Cp = []; % Placeholder for now
 end
