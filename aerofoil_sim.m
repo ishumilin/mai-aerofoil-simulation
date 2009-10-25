@@ -67,5 +67,29 @@ else
     error('Unsupported profile');
 end
 
-Cp = []; % Placeholder for now
+% Function to calculate pressure distribution (Cp)
+function Cp = calculate_pressure(x, y, alpha, V_inf)
+    alpha_rad = deg2rad(alpha);
+    n = length(x)/2;
+    
+    % Simple velocity calculation (placeholder - from panels)
+    V = V_inf * ones(n*2-1, 1);  % Dummy tangential velocity
+    
+    Cp = 1 - (V / V_inf).^2;  % Bernoulli approximation
+end
+
+% Main function body
+% Parse NACA profile (assuming NACAxxxx)
+if startsWith(profile, 'NACA')
+    code = str2num(profile(5:end));
+    m = floor(code/1000)/100;
+    p = mod(floor(code/100),10)/10;
+    t = mod(code,100)/100;
+    c = 1; n = 100;  % Defaults
+    [x, y] = generate_naca_profile(m, p, t, c, n);
+    Cl = calculate_lift(x, y, alpha, V_inf);
+    Cp = calculate_pressure(x, y, alpha, V_inf);
+else
+    error('Unsupported profile');
+end
 end
