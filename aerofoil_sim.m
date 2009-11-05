@@ -92,4 +92,25 @@ if startsWith(profile, 'NACA')
 else
     error('Unsupported profile');
 end
+
+% Plotting function
+function plot_aerofoil(x, y, Cp, Cl)
+    figure;
+    subplot(2,1,1);
+    plot(x, y);
+    title('Aerofoil Shape');
+    xlabel('Chord Position');
+    ylabel('Thickness');
+    grid on;
+    
+    subplot(2,1,2);
+    plot(x(1:length(Cp)), Cp);
+    title(['Pressure Distribution, Cl = ' num2str(Cl)]);
+    xlabel('Chord Position');
+    ylabel('Cp');
+    grid on;
+end
+
+% Call plot
+plot_aerofoil(x, y, Cp, Cl);
 end
