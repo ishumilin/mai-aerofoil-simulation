@@ -13,3 +13,5 @@ Examples:
 - For 5 deg: Cl around 0.5-0.6 (approx)
 
 Started in Sep 2009, finished Dec 2009.
+
+Note: Tests run automaticly when script is called.
