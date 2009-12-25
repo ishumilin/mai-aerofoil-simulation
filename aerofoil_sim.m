@@ -113,4 +113,20 @@ end
 
 % Call plot
 plot_aerofoil(x, y, Cp, Cl);
+
+% Test function
+function test_aerofoil()
+    % Sample test for NACA0012 at alpha=0, should have Cl≈0
+    [Cl, ~] = aerofoil_sim('NACA0012', 0, 1);
+    disp(['Test Cl at 0 deg: ' num2str(Cl)]);
+    % Expected: near 0
+    
+    % Another test at alpha=5 deg, approximate Cl≈0.55 (from known data)
+    [Cl, ~] = aerofoil_sim('NACA0012', 5, 1);
+    disp(['Test Cl at 5 deg: ' num2str(Cl)]);
+    % Validate if within reasonable range
+end
+
+% Run test
+test_aerofoil();
 end
